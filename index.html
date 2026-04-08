@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fisify — Simulación ROI | Barceló Hotel Group</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300;1,9..40,400&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0a1628;
+  --navy-light: #111d35;
+  --navy-mid: #162240;
+  --accent: #4ea8de;
+  --accent-light: #7ec8e3;
+  --accent-glow: rgba(78, 168, 222, 0.15);
+  --warm: #e8c872;
+  --warm-light: #f0d98a;
+  --text: #c8d6e5;
+  --text-muted: #7f8c9b;
+  --text-bright: #eef2f7;
+  --white: #ffffff;
+  --red: #e74c3c;
+  --red-soft: rgba(231, 76, 60, 0.12);
+  --green: #2ecc71;
+  --green-soft: rgba(46, 204, 113, 0.12);
+  --border: rgba(78, 168, 222, 0.12);
+  --font-body: 'DM Sans', sans-serif;
+  --font-display: 'DM Serif Display', serif;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: var(--navy);
+  color: var(--text);
+  line-height: 1.7;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 3rem 2rem;
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 0%, rgba(78,168,222,0.08) 0%, transparent 60%),
+              radial-gradient(ellipse at 80% 100%, rgba(232,200,114,0.05) 0%, transparent 50%),
+              var(--navy);
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%234ea8de' fill-opacity='0.03'%3E%3Ccircle cx='1' cy='1' r='1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  pointer-events: none;
+}
+.hero-badge {
+  display: inline-block;
+  padding: 0.4rem 1.2rem;
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 2.5rem;
+  backdrop-filter: blur(4px);
+}
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  color: var(--white);
+  line-height: 1.15;
+  margin-bottom: 1rem;
+}
+.hero h1 span { color: var(--accent); }
+.hero-sub {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  max-width: 600px;
+  margin: 0 auto 3rem;
+  font-weight: 300;
+}
+.hero-meta {
+  display: flex;
+  gap: 3rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 2.5rem;
+}
+.hero-meta-item { text-align: center; }
+.hero-meta-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  margin-bottom: 0.25rem;
+}
+.hero-meta-value {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--text-bright);
+}
+.hero-stats {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.hero-stat {
+  background: var(--navy-light);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.2rem 2rem;
+  text-align: center;
+  min-width: 140px;
+}
+.hero-stat-value {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  color: var(--accent);
+}
+.hero-stat-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 0.2rem;
+}
+.scroll-hint {
+  position: absolute;
+  bottom: 2rem;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--text-muted);
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100% { opacity: 0.4; } 50% { opacity: 1; } }
+
+/* ===== SECTIONS ===== */
+.section {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 6rem 2rem;
+}
+.section-number {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+  margin-bottom: 0.75rem;
+  font-weight: 500;
+}
+.section h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  color: var(--white);
+  margin-bottom: 1.5rem;
+  line-height: 1.2;
+}
+.section h3 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: var(--white);
+  margin: 2.5rem 0 0.75rem;
+}
+.section p {
+  margin-bottom: 1rem;
+  font-weight: 300;
+}
+.section p strong, .highlight {
+  color: var(--text-bright);
+  font-weight: 500;
+}
+.accent-text { color: var(--accent); font-weight: 500; }
+
+/* ===== STAT CARDS ===== */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin: 2rem 0;
+}
+.stat-card {
+  background: var(--navy-light);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  text-align: center;
+  transition: border-color 0.3s;
+}
+.stat-card:hover { border-color: var(--accent); }
+.stat-card .value {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  color: var(--accent);
+  line-height: 1;
+}
+.stat-card .value.warn { color: var(--warm); }
+.stat-card .value.danger { color: var(--red); }
+.stat-card .label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 0.5rem;
+}
+
+/* ===== TABLES ===== */
+.table-wrap {
+  overflow-x: auto;
+  margin: 1.5rem 0;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+thead th {
+  background: var(--navy-mid);
+  color: var(--accent-light);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 0.9rem 1rem;
+  text-align: left;
+  font-weight: 600;
+  white-space: nowrap;
+}
+tbody td {
+  padding: 0.75rem 1rem;
+  border-top: 1px solid var(--border);
+  white-space: nowrap;
+}
+tbody tr:hover { background: rgba(78,168,222,0.04); }
+tbody tr.total-row {
+  background: var(--navy-mid);
+  font-weight: 600;
+}
+tbody tr.total-row td { color: var(--text-bright); }
+td.hotel-name { color: var(--text-bright); font-weight: 500; }
+td.pct-high { color: var(--red); font-weight: 600; }
+td.pct-mid { color: var(--warm); font-weight: 500; }
+
+/* ===== LISTS ===== */
+.info-list {
+  list-style: none;
+  margin: 1.5rem 0;
+}
+.info-list li {
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--border);
+  font-weight: 300;
+}
+.info-list li:last-child { border-bottom: none; }
+.info-list li strong {
+  display: block;
+  color: var(--text-bright);
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+/* ===== CALLOUT ===== */
+.callout {
+  background: var(--accent-glow);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 10px 10px 0;
+  padding: 1.2rem 1.5rem;
+  margin: 1.5rem 0;
+  font-weight: 300;
+  color: var(--text-bright);
+}
+.callout.warn {
+  background: rgba(232, 200, 114, 0.08);
+  border-left-color: var(--warm);
+}
+
+/* ===== PILLAR CARDS ===== */
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.2rem;
+  margin: 2rem 0;
+}
+.pillar {
+  background: var(--navy-light);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.8rem;
+  transition: transform 0.3s, border-color 0.3s;
+}
+.pillar:hover { transform: translateY(-4px); border-color: var(--accent); }
+.pillar-icon { font-size: 1.8rem; margin-bottom: 0.75rem; }
+.pillar h4 {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--white);
+  margin-bottom: 0.5rem;
+}
+.pillar p { font-size: 0.9rem; color: var(--text-muted); font-weight: 300; }
+
+/* ===== ROI SECTION ===== */
+.roi-section {
+  background: linear-gradient(135deg, var(--navy-light) 0%, var(--navy-mid) 100%);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 2.5rem;
+  margin: 3rem 0;
+  position: relative;
+  overflow: hidden;
+}
+.roi-section::before {
+  content: '';
+  position: absolute;
+  top: -50%; right: -20%;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(46,204,113,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+.roi-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+.roi-header h3 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--white);
+  margin: 0;
+}
+.roi-subtitle {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  font-weight: 300;
+  margin-bottom: 2rem;
+}
+.roi-inputs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+.roi-input-card {
+  background: var(--navy);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem 1.2rem;
+}
+.roi-input-card .label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  margin-bottom: 0.3rem;
+}
+.roi-input-card .value {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--text-bright);
+}
+.roi-table-wrap {
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  margin: 1.5rem 0;
+}
+.roi-table-wrap table { font-size: 0.88rem; }
+.roi-table-wrap thead th {
+  background: var(--navy);
+  text-align: center;
+}
+.roi-table-wrap thead th:first-child { text-align: left; }
+.roi-table-wrap tbody td { text-align: center; }
+.roi-table-wrap tbody td:first-child { text-align: left; color: var(--text-muted); font-weight: 400; }
+.roi-table-wrap tbody tr.roi-highlight td {
+  color: var(--green);
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+.roi-table-wrap tbody tr.roi-highlight td:first-child {
+  color: var(--text-bright);
+}
+.roi-bottom-line {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: var(--green-soft);
+  border: 1px solid rgba(46,204,113,0.2);
+  border-radius: 10px;
+  padding: 1rem 1.5rem;
+  margin-top: 1.5rem;
+  color: var(--green);
+  font-weight: 500;
+}
+.roi-bottom-line .emoji { font-size: 1.5rem; }
+
+/* ===== FOOTER / CTA ===== */
+.cta-section {
+  text-align: center;
+  padding: 5rem 2rem;
+  max-width: 700px;
+  margin: 0 auto;
+}
+.cta-section p {
+  font-size: 1.05rem;
+  font-weight: 300;
+  margin-bottom: 1rem;
+}
+.cta-section .closing {
+  margin-top: 2.5rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+.cta-section .names {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--white);
+  margin-top: 0.5rem;
+}
+.cta-section .role {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+footer {
+  text-align: center;
+  padding: 2rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+footer a { color: var(--accent); text-decoration: none; }
+
+/* ===== DIVIDER ===== */
+.section-divider {
+  max-width: 900px;
+  margin: 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border), transparent);
+}
+
+/* ===== ANIMATIONS ===== */
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 640px) {
+  .section { padding: 4rem 1.25rem; }
+  .stat-grid { grid-template-columns: repeat(2, 1fr); }
+  .hero-stats { flex-direction: column; align-items: center; }
+  .roi-inputs { grid-template-columns: 1fr; }
+  .pillars { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== HERO ===== -->
+<header class="hero">
+  <div class="hero-badge">Confidencial — Marzo 2026</div>
+  <h1>Simulación <span>ROI</span></h1>
+  <p class="hero-sub">Retorno de inversión estimado del programa de salud laboral Fisify en Barceló Hotel Group.</p>
+  <div class="hero-meta">
+    <div class="hero-meta-item">
+      <div class="hero-meta-label">Preparado por</div>
+      <div class="hero-meta-value">Fisify</div>
+    </div>
+    <div class="hero-meta-item">
+      <div class="hero-meta-label">Dirigido a</div>
+      <div class="hero-meta-value">Dpto. PRL — Barceló</div>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="hero-stat-value">~10.000</div>
+      <div class="hero-stat-label">Empleados</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-value">~100</div>
+      <div class="hero-stat-label">Hoteles España</div>
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll ↓</div>
+</header>
+
+<!-- ===== ROI ===== -->
+<section class="section fade-in">
+  <div class="section-number">01 — Retorno de inversión</div>
+  <h2>Simulación ROI — Allegro Isora</h2>
+  <p>Hemos simulado el retorno de inversión en el hotel más afectado (20,9% de absentismo) para demostrar la viabilidad económica del programa. Empezaríamos aquí para medir resultados reales y luego ir escalando al resto de centros.</p>
+
+  <!-- ===== ROI BLOCK ===== -->
+  <div class="roi-section fade-in">
+    <div class="roi-header">
+      <span style="font-size:1.6rem">📊</span>
+      <h3>Simulación ROI — Allegro Isora</h3>
+    </div>
+    <p class="roi-subtitle">Hemos simulado el retorno de inversión en el hotel más afectado para demostrar la viabilidad económica del programa.</p>
+
+    <div class="roi-inputs">
+      <div class="roi-input-card">
+        <div class="label">FTEs en el hotel</div>
+        <div class="value">191</div>
+      </div>
+      <div class="roi-input-card">
+        <div class="label">Absentismo actual</div>
+        <div class="value" style="color:var(--red)">20,9%</div>
+      </div>
+      <div class="roi-input-card">
+        <div class="label">Empleados de baja</div>
+        <div class="value">~40</div>
+      </div>
+      <div class="roi-input-card">
+        <div class="label">Coste absentismo/año</div>
+        <div class="value" style="color:var(--warm)">~1,3M€</div>
+      </div>
+      <div class="roi-input-card">
+        <div class="label">Inversión Fisify/año</div>
+        <div class="value">39.600€</div>
+      </div>
+      <div class="roi-input-card">
+        <div class="label">Coste mensual Fisify</div>
+        <div class="value">3.300€</div>
+      </div>
+    </div>
+
+    <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:0.5rem;">Escenario conservador: reducción del 15-20% del absentismo</p>
+
+    <div class="roi-table-wrap">
+      <table>
+        <thead>
+          <tr><th>Indicador</th><th>Reducción 15%</th><th>Reducción 20%</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Ahorro anual estimado</td><td>~195.000€</td><td>~260.000€</td></tr>
+          <tr><td>Inversión Fisify anual</td><td>39.600€</td><td>39.600€</td></tr>
+          <tr class="roi-highlight"><td>Ahorro neto anual</td><td>~155.000€</td><td>~220.000€</td></tr>
+          <tr class="roi-highlight"><td>ROI</td><td>392%</td><td>557%</td></tr>
+          <tr><td>Payback</td><td>2,4 meses</td><td>1,8 meses</td></tr>
+          <tr><td>FTEs recuperados</td><td>~6</td><td>~8</td></tr>
+          <tr><td>Nueva tasa absentismo</td><td>17,8%</td><td>16,7%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="roi-bottom-line">
+      <span class="emoji">💰</span>
+      <span>Por cada <strong>1€ invertido</strong> se recuperan entre <strong>4€ y 5,5€</strong>. El programa se paga solo en menos de 3 meses.</span>
+    </div>
+  </div>
+  <!-- ===== END ROI BLOCK ===== -->
+
+</section>
+
+<footer>
+  Documento confidencial — <a href="https://fisify.com">fisify.com</a> — Marzo 2026
+</footer>
+
+<script>
+// Intersection Observer for fade-in animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
